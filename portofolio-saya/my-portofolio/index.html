@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atha Ferdinand Siregar — Portofolio Eksplorasi Interaktif</title>
+  <meta
+    name="description"
+    content="Portofolio eksplorasi interaktif 2D Atha Ferdinand Siregar, Mahasiswa Teknik Metalurgi Institut Teknologi Sains Bandung (ITSB)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <!-- HUD Header -->
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+          <rect x="2" y="2" width="32" height="32" rx="8" fill="#14532D" />
+          <path d="M18 8L26 26H21.5L18 17.5L14.5 26H10L18 8Z" fill="#FFFFFF" />
+          <circle cx="18" cy="24.5" r="2.2" fill="#4F46E5" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Atha Ferdinand Siregar</span>
+        <span class="brand-role">Teknik Metalurgi · ITSB</span>
+      </div>
+    </div>
+
+    <nav class="hud-nav" aria-label="Navigasi Cepat Zona">
+      <button type="button" class="nav-chip" data-zone="profil">Profil</button>
+      <button type="button" class="nav-chip" data-zone="proyek">Riset &amp; Proyek</button>
+      <button type="button" class="nav-chip" data-zone="organisasi">Organisasi</button>
+      <button type="button" class="nav-chip" data-zone="prestasi">Prestasi &amp; Keahlian</button>
+      <button type="button" class="nav-chip" data-zone="kontak">Kontak</button>
+    </nav>
+
+    <div class="hud-actions">
+      <div class="zone-counter" id="zoneCounter" aria-live="polite">
+        <span class="counter-value" id="counterValue">0/5</span>
+        <span class="counter-label">Zona</span>
+      </div>
+      <button type="button" class="hud-btn hud-btn--indigo" id="btnOpenMap" aria-label="Buka Peta Eksplorasi (M)">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5L7.5 2.5L12.5 4.5L17.5 2.5V15.5L12.5 17.5L7.5 15.5L2.5 17.5V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M7.5 2.5V15.5M12.5 4.5V17.5" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span>Peta</span>
+      </button>
+      <button type="button" class="hud-btn" id="btnOpenSummary" aria-label="Buka Mode Ringkas">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+          <path d="M4 5.5H16M4 10H16M4 14.5H11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        <span>Ringkas</span>
+      </button>
+      <button type="button" class="hud-btn hud-btn--icon" id="btnOpenHelp" aria-label="Panduan Kontrol">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.7" />
+          <path d="M8.3 7.8C8.3 6.8 9.1 6.2 10 6.2C11 6.2 11.7 6.8 11.7 7.7C11.7 8.5 11.1 8.9 10.5 9.3C10.1 9.6 10 9.9 10 10.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="10" cy="13.4" r="0.9" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Interactive 2D/Pseudo-3D Exploration Viewport -->
+  <main class="viewport" id="viewport" tabindex="0" aria-label="Area Eksplorasi Portofolio 2D">
+    <!-- World Canvas Container (2400 x 1700) -->
+    <div class="world" id="world">
+      <!-- Subtle Architectural Grid & Botanical Meadow Layer -->
+      <svg class="world-map-svg" viewBox="0 0 2400 1700" width="2400" height="1700" aria-hidden="true">
+        <defs>
+          <pattern id="draftGrid" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#D1E7D8" stroke-width="1" />
+          </pattern>
+          <linearGradient id="pondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#DDF3E4" />
+            <stop offset="100%" stop-color="#BCE6CA" />
+          </linearGradient>
+        </defs>
+
+        <!-- Base Meadow -->
+        <rect width="2400" height="1700" fill="#F4FAF6" />
+        <rect width="2400" height="1700" fill="url(#draftGrid)" />
+
+        <!-- Soft Botanical Green Zones -->
+        <ellipse cx="520" cy="1120" rx="340" ry="240" fill="#E8F5EC" />
+        <ellipse cx="560" cy="520" rx="320" ry="230" fill="#E4F4E9" />
+        <ellipse cx="1220" cy="460" rx="380" ry="210" fill="#E8F5EC" />
+        <ellipse cx="1840" cy="660" rx="330" ry="250" fill="#E4F4E9" />
+        <ellipse cx="1740" cy="1220" rx="310" ry="240" fill="#E8F5EC" />
+
+        <!-- Decorative Botanical Pond (Center) -->
+        <path d="M1020 880 C1140 810, 1340 830, 1400 940 C1460 1050, 1320 1180, 1140 1160 C980 1140, 920 940, 1020 880 Z" fill="url(#pondGrad)" stroke="#9AD5AF" stroke-width="3" />
+        <circle cx="1150" cy="980" r="18" fill="#FFFFFF" opacity="0.55" />
+        <circle cx="1270" cy="1030" r="12" fill="#FFFFFF" opacity="0.45" />
+
+        <!-- Main Exploration Loop Pathways -->
+        <path
+          id="mainRoadPath"
+          d="M 520 1120 C 520 860, 540 720, 560 520 C 580 340, 920 440, 1220 460 C 1540 480, 1800 480, 1840 660 C 1880 860, 1820 1060, 1740 1220 C 1640 1400, 900 1360, 520 1120 Z"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="76"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M 520 1120 C 520 860, 540 720, 560 520 C 580 340, 920 440, 1220 460 C 1540 480, 1800 480, 1840 660 C 1880 860, 1820 1060, 1740 1220 C 1640 1400, 900 1360, 520 1120 Z"
+          fill="none"
+          stroke="#166534"
+          stroke-width="2.5"
+          stroke-dasharray="14 14"
+          opacity="0.35"
+        />
+
+        <!-- Organizational Timeline Track Spine (2025 -> 2026) -->
+        <line x1="940" y1="360" x2="1520" y2="360" stroke="#14532D" stroke-width="4" stroke-linecap="round" />
+        <line x1="940" y1="360" x2="1520" y2="360" stroke="#4F46E5" stroke-width="4" stroke-dasharray="10 10" opacity="0.6" />
+        <circle cx="940" cy="360" r="8" fill="#14532D" />
+        <circle cx="1133" cy="360" r="8" fill="#4F46E5" />
+        <circle cx="1326" cy="360" r="8" fill="#4F46E5" />
+        <circle cx="1520" cy="360" r="8" fill="#4F46E5" />
+
+        <!-- Minimalist Isometric Trees & Bushes -->
+        <g class="foliage-group" fill="#15803D" opacity="0.88">
+          <circle cx="240" cy="960" r="24" />
+          <circle cx="265" cy="948" r="18" fill="#22C55E" />
+          <circle cx="820" cy="740" r="26" />
+          <circle cx="842" cy="726" r="19" fill="#22C55E" />
+          <circle cx="1560" cy="760" r="24" />
+          <circle cx="1580" cy="748" r="17" fill="#22C55E" />
+          <circle cx="2090" cy="960" r="28" />
+          <circle cx="2112" cy="946" r="20" fill="#22C55E" />
+          <circle cx="1120" cy="1380" r="25" />
+          <circle cx="1144" cy="1368" r="18" fill="#22C55E" />
+          <circle cx="340" cy="360" r="22" />
+          <circle cx="360" cy="348" r="16" fill="#22C55E" />
+        </g>
+
+        <!-- Direction Compass Watermark near Center -->
+        <g transform="translate(1200, 1000)" opacity="0.22">
+          <circle cx="0" cy="0" r="46" fill="none" stroke="#14532D" stroke-width="1.5" />
+          <path d="M0 -54 L6 -10 L0 -18 L-6 -10 Z" fill="#4F46E5" />
+          <text x="0" y="-60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#14532D" font-weight="600">U</text>
+        </g>
+      </svg>
+
+      <!-- Click-to-Move Waypoint Marker -->
+      <div class="waypoint-marker" id="waypointMarker" aria-hidden="true"></div>
+
+      <!-- ZONA 1: TITIK AWAL & PROFIL -->
+      <section class="world-zone zone-profil" data-zone="profil" style="left: 520px; top: 1120px;">
+        <div class="pseudo3d-monument">
+          <div class="monument-shadow"></div>
+          <div class="monument-plate">
+            <span class="zone-code">ZONA 01 · TITIK AWAL</span>
+            <h1 class="monument-title">ATHA FERDINAND SIREGAR</h1>
+            <p class="monument-sub">Teknik Metalurgi · Institut Teknologi Sains Bandung (ITSB)</p>
+          </div>
+        </div>
+        <button type="button" class="diamond-pad" data-zone="profil" aria-label="Buka Zona Profil">
+          <span class="diamond-core"></span>
+          <span class="pad-label">Profil &amp; Pendidikan</span>
+        </button>
+      </section>
+
+      <!-- ZONA 2: RISET & PROYEK -->
+      <section class="world-zone zone-proyek" data-zone="proyek" style="left: 560px; top: 520px;">
+        <div class="pseudo3d-pavilion">
+          <div class="pavilion-roof">
+            <svg viewBox="0 0 120 72" width="96" height="58" fill="none" aria-hidden="true">
+              <rect x="12" y="14" width="96" height="48" rx="8" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5" />
+              <path d="M30 46V32M44 46V24M58 46V36" stroke="#16A34A" stroke-width="4" stroke-linecap="round" />
+              <circle cx="84" cy="35" r="10" stroke="#4F46E5" stroke-width="2.5" />
+              <path d="M84 25V21M84 49V45M74 35H70M98 35H94" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="pavilion-label">
+            <span class="zone-code">ZONA 02 · RISET</span>
+            <h2>Riset &amp; Proyek Ilmiah</h2>
+            <p>RIIM · PETA BUMI · UNYFEST · SINEC · ISC</p>
+          </div>
+        </div>
+        <button type="button" class="diamond-pad" data-zone="proyek" aria-label="Buka Zona Riset dan Proyek">
+          <span class="diamond-core"></span>
+          <span class="pad-label">Buka Proyek (3)</span>
+        </button>
+      </section>
+
+      <!-- ZONA 3: LINTASAN ORGANISASI -->
+      <section class="world-zone zone-organisasi" data-zone="organisasi" style="left: 1220px; top: 460px;">
+        <div class="timeline-totems" aria-hidden="true">
+          <div class="totem-card" data-totem="0">
+            <span class="totem-year">2025–Kini</span>
+            <strong>HIMATAMA ITSB</strong>
+          </div>
+          <div class="totem-card" data-totem="1">
+            <span class="totem-year">2026–Kini</span>
+            <strong>AMPP Member</strong>
+          </div>
+          <div class="totem-card" data-totem="2">
+            <span class="totem-year">2026–Kini</span>
+            <strong>Humas Kaderisasi</strong>
+          </div>
+          <div class="totem-card" data-totem="3">
+            <span class="totem-year">2026–Kini</span>
+            <strong>Direktur R&amp;D SRE ITSB</strong>
+          </div>
+        </div>
+        <div class="pavilion-label pavilion-label--wide">
+          <span class="zone-code">ZONA 03 · KEPEMIMPINAN</span>
+          <h2>Pengalaman Organisasi</h2>
+          <p>4 Peran Aktif di Ekosistem Kampus &amp; Profesional</p>
+        </div>
+        <button type="button" class="diamond-pad" data-zone="organisasi" aria-label="Buka Zona Pengalaman Organisasi">
+          <span class="diamond-core"></span>
+          <span class="pad-label">Jelajahi Organisasi (4)</span>
+        </button>
+      </section>
+
+      <!-- ZONA 4: PENCAPAIAN & KEAHLIAN -->
+      <section class="world-zone zone-prestasi" data-zone="prestasi" style="left: 1840px; top: 660px;">
+        <div class="pseudo3d-pavilion">
+          <div class="pavilion-roof">
+            <svg viewBox="0 0 120 72" width="96" height="58" fill="none" aria-hidden="true">
+              <rect x="12" y="14" width="96" height="48" rx="8" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5" />
+              <path d="M46 25H74V34C74 42 68 48 60 48C52 48 46 42 46 34V25Z" fill="#E8F5EC" stroke="#14532D" stroke-width="2.2" />
+              <path d="M60 48V55M52 55H68" stroke="#14532D" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="60" cy="35" r="4.5" fill="#4F46E5" />
+            </svg>
+          </div>
+          <div class="pavilion-label">
+            <span class="zone-code">ZONA 04 · REKAM JEJAK</span>
+            <h2>Pencapaian &amp; Keahlian</h2>
+            <p>INGENIC · ANTAM Hackathon · SINEC · ISC</p>
+          </div>
+        </div>
+        <button type="button" class="diamond-pad" data-zone="prestasi" aria-label="Buka Zona Pencapaian dan Keahlian">
+          <span class="diamond-core"></span>
+          <span class="pad-label">Lihat Prestasi &amp; Skill</span>
+        </button>
+      </section>
+
+      <!-- ZONA 5: PLAZA KONTAK -->
+      <section class="world-zone zone-kontak" data-zone="kontak" style="left: 1740px; top: 1220px;">
+        <div class="pseudo3d-pavilion">
+          <div class="pavilion-roof">
+            <svg viewBox="0 0 120 72" width="96" height="58" fill="none" aria-hidden="true">
+              <rect x="12" y="14" width="96" height="48" rx="8" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5" />
+              <rect x="28" y="24" width="64" height="28" rx="4" stroke="#4F46E5" stroke-width="2.2" />
+              <path d="M29 26L60 42L91 26" stroke="#14532D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="pavilion-label">
+            <span class="zone-code">ZONA 05 · KOLABORASI</span>
+            <h2>Plaza Kontak</h2>
+            <p>Email · Telepon · Bekasi, Jawa Barat</p>
+          </div>
+        </div>
+        <button type="button" class="diamond-pad" data-zone="kontak" aria-label="Buka Plaza Kontak">
+          <span class="diamond-core"></span>
+          <span class="pad-label">Hubungi Atha</span>
+        </button>
+      </section>
+
+      <!-- Interactive Rover Unit (Custom Inline SVG) -->
+      <div class="rover" id="rover" aria-hidden="true">
+        <div class="rover-shadow"></div>
+        <svg class="rover-svg" viewBox="0 0 64 64" width="56" height="56" fill="none">
+          <!-- Wheels -->
+          <rect x="8" y="12" width="12" height="10" rx="3" fill="#0F2419" />
+          <rect x="44" y="12" width="12" height="10" rx="3" fill="#0F2419" />
+          <rect x="8" y="42" width="12" height="10" rx="3" fill="#0F2419" />
+          <rect x="44" y="42" width="12" height="10" rx="3" fill="#0F2419" />
+          <!-- Chassis -->
+          <rect x="14" y="8" width="36" height="48" rx="10" fill="#FFFFFF" stroke="#14532D" stroke-width="2.5" />
+          <!-- Solar / Metallurgy Deck -->
+          <rect x="20" y="24" width="24" height="22" rx="5" fill="#15803D" />
+          <path d="M24 31H40M24 37H40M32 24V46" stroke="#FFFFFF" stroke-width="1.4" opacity="0.65" />
+          <!-- Indigo Sensor Visor (Front = Top) -->
+          <rect x="20" y="12" width="24" height="8" rx="4" fill="#4F46E5" />
+          <circle cx="26" cy="16" r="1.5" fill="#FFFFFF" />
+          <circle cx="38" cy="16" r="1.5" fill="#FFFFFF" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bottom Contextual Proximity Prompt -->
+    <div class="proximity-bar" id="proximityBar" aria-live="polite" hidden>
+      <span class="proximity-badge">Dekat Zona</span>
+      <span class="proximity-name" id="proximityName">Profil &amp; Pendidikan</span>
+      <button type="button" class="proximity-open-btn" id="btnProximityOpen">
+        Buka Panel <kbd>Enter</kbd>
+      </button>
+    </div>
+
+    <!-- Bottom-Left Touch / Quick Controls -->
+    <div class="touch-controls" id="touchControls" aria-label="Kontrol Arah">
+      <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Gerak Atas">▲</button>
+      <div class="dpad-mid">
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Gerak Kiri">◀</button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Gerak Bawah">▼</button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Gerak Kanan">▶</button>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Subtle Hint -->
+    <div class="world-hint" id="worldHint">
+      <span>Gerakkan dengan <kbd>WASD</kbd> / Panah atau klik area mana saja</span>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- DIALOG 1: Zone Detail Inspection Modal -->
+  <dialog class="modal-dialog" id="zoneDialog" aria-labelledby="zoneDialogTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="zoneDialogEyebrow">ZONA</span>
+          <h2 class="modal-title" id="zoneDialogTitle">Judul Zona</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseZoneDialog" aria-label="Tutup panel">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="zoneDialogBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="modal-nav-btn" id="btnPrevZone">← Zona Sebelumnya</button>
+        <button type="button" class="modal-nav-btn modal-nav-btn--primary" id="btnNextZone">Zona Berikutnya →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 2: World Map Fast-Travel Modal (M) -->
+  <dialog class="modal-dialog" id="mapDialog" aria-labelledby="mapDialogTitle">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">NAVIGASI CEPAT</span>
+          <h2 class="modal-title" id="mapDialogTitle">Peta Eksplorasi Kampus</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseMapDialog" aria-label="Tutup peta">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="map-stage">
+        <svg class="minimap-svg" viewBox="0 0 2400 1700" aria-hidden="true">
+          <rect width="2400" height="1700" rx="40" fill="#F4FAF6" stroke="#BCE6CA" stroke-width="6" />
+          <path
+            d="M 520 1120 C 520 860, 540 720, 560 520 C 580 340, 920 440, 1220 460 C 1540 480, 1800 480, 1840 660 C 1880 860, 1820 1060, 1740 1220 C 1640 1400, 900 1360, 520 1120 Z"
+            fill="none"
+            stroke="#166534"
+            stroke-width="24"
+            opacity="0.22"
+          />
+          <circle id="minimapRoverDot" cx="520" cy="1120" r="34" fill="#4F46E5" stroke="#FFFFFF" stroke-width="10" />
+        </svg>
+
+        <button type="button" class="map-pin" data-zone="profil" style="left: 21.6%; top: 65.8%;">
+          <span class="pin-dot"></span><span>01. Profil</span>
+        </button>
+        <button type="button" class="map-pin" data-zone="proyek" style="left: 23.3%; top: 30.5%;">
+          <span class="pin-dot"></span><span>02. Riset &amp; Proyek</span>
+        </button>
+        <button type="button" class="map-pin" data-zone="organisasi" style="left: 50.8%; top: 27%;">
+          <span class="pin-dot"></span><span>03. Organisasi</span>
+        </button>
+        <button type="button" class="map-pin" data-zone="prestasi" style="left: 76.6%; top: 38.8%;">
+          <span class="pin-dot"></span><span>04. Prestasi &amp; Keahlian</span>
+        </button>
+        <button type="button" class="map-pin" data-zone="kontak" style="left: 72.5%; top: 71.7%;">
+          <span class="pin-dot"></span><span>05. Kontak</span>
+        </button>
+      </div>
+      <p class="map-tip">Klik salah satu pin zona untuk meluncur langsung ke lokasi tersebut.</p>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 3: Mode Ringkas (Accessible Full Overview) -->
+  <dialog class="modal-dialog" id="summaryDialog" aria-labelledby="summaryDialogTitle">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">RINGKASAN LENGKAP</span>
+          <h2 class="modal-title" id="summaryDialogTitle">Portofolio Atha Ferdinand Siregar</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseSummaryDialog" aria-label="Tutup ringkasan">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body summary-body" id="summaryDialogBody"></div>
+      <footer class="summary-footer">
+        <span>Atha Ferdinand Siregar · Teknik Metalurgi ITSB · Bekasi, Jawa Barat</span>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- DIALOG 4: Panduan Kontrol -->
+  <dialog class="modal-dialog" id="helpDialog" aria-labelledby="helpDialogTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">PANDUAN EKSPLORASI</span>
+          <h2 class="modal-title" id="helpDialogTitle">Cara Menjelajahi Portofolio</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseHelpDialog" aria-label="Tutup panduan">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body help-grid">
+        <div class="help-item">
+          <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / Panah
+          <p>Menggerakkan unit eksplorasi di atas peta kampus.</p>
+        </div>
+        <div class="help-item">
+          <kbd>Shift</kbd>
+          <p>Menambah kecepatan gerak saat menjelajah.</p>
+        </div>
+        <div class="help-item">
+          <kbd>Enter</kbd> / <kbd>Spasi</kbd>
+          <p>Membuka panel informasi saat berada di dekat ikon berlian.</p>
+        </div>
+        <div class="help-item">
+          <kbd>M</kbd> atau Klik Area
+          <p>Membuka peta navigasi cepat atau klik area mana saja untuk menuju titik tersebut.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
